@@ -15,7 +15,10 @@ import { JwtGuard } from '../auth/jwt.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
 import { CreateRecordDto } from './create-record-dto';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
+@ApiTags('Records')
+@ApiBearerAuth()
 @Controller('records')
 @UseGuards(JwtGuard, RolesGuard)
 export class RecordsController {
